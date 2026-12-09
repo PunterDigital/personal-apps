@@ -48,7 +48,15 @@ To retire an app: open cards → Not Now with a comment, registry `status: "reti
 - **Signing.** Builds are unsigned. The downloads page explains the SmartScreen / Gatekeeper bypass.
 - **Repo owner.** App repos default to `PunterDigital`, but Shay may keep one on his personal account
   (`ShayPunter/…`). The registry `repo` field is authoritative; don't transfer without asking.
-- **Machine.** Windows 11, Node 24, git, gh, PHP 8.3 (default) and 8.4 + Composer (via pvm; the
+- **Machine (since late Nov): a Mac** (`/Users/shaypunter/programming/personal-apps-control`,
+  macOS arm64). Node 26 (Homebrew), no pnpm on `PATH` (`npx pnpm@<packageManager version>`), PHP 8.5
+  only (Homebrew; run 8.4-only steps in `php:8.4-cli`), Composer, Go, Rust (rustup), Docker Desktop
+  (`desktop-linux` context; start it with `open -ga Docker`; ports published on 127.0.0.1 reach the
+  host here), JDK 23 + Temurin 11, Android SDK in `~/Library/Android/sdk`. macOS builds can now run
+  locally; Windows builds and the ProjectTrucks CDP E2E are CI-only. There was **no scheduled task**
+  on the Mac on Dec 1, so no unattended runs happened after the move until one was created.
+  The notes below about `E:`, Git Bash/MSYS, PowerShell, pvm and Windows paths describe the old PC.
+- **Old machine (Windows PC, until Nov 26).** Windows 11, Node 24, git, gh, PHP 8.3 (default) and 8.4 + Composer (via pvm; the
   `composer` shim always uses 8.3, so for 8.4 run `php <8.4 dir>/composer/composer.phar`), Docker, and
   the .NET 10 SDK (found Nov 14; the Hub's `tools/map-tiles` builds ts-map with it, no Docker needed).
   Cannot run macOS builds locally — macOS is verified by CI only. Android SDK (with emulator) in
@@ -159,7 +167,8 @@ Runs every 2 hours, 09:00–23:00 local, plus 00:00 (scheduled task `personal-ap
    the local `main` is up to date and the working tree is clean (stash nothing silently — if dirty and
    not from an in-flight Claude branch, flag it on a card / push notification and skip that project).
 2. **New folders.** Any top-level folder not in `projects.json` (ignoring `ops`, `site`, `scripts`,
-   `.github`, `.claude`, `_site`, `node_modules`) → run **Onboarding** (below).
+   `.github`, `.claude`, `_site`, `node_modules`, and `app-local-notes`: the gitignored, untracked
+   files from the move to the Mac, see its `README.txt`) → run **Onboarding** (below).
 3. **In-flight work first.** Cards in *Testing & CI*: check PR checks (`gh pr checks`). Green → merge
    (squash), move to *Awaiting Release*, comment. Red → read logs, fix, push; after 3 failed fix
    attempts tag `blocked`, comment with the failure summary, leave it.
@@ -493,6 +502,12 @@ For each card in Triage:
   with `upstream` (recipe in Arkeep's `CLAUDE.md`).
 - Public fork = GitHub-hosted runners only, even if Shay asks for the self-hosted one (he agreed
   once the fork-PR risk was explained, Nov 13). A fork of a public repo can't be made private.
+- **Arkeep test VPS** (Hetzner, Nov 26 → deleted by Shay Dec 1, #6054): a throwaway Ubuntu box with
+  Arkeep server + native and Docker agents on 127.0.0.1 (ufw SSH only, key login), local, SFTP
+  (Storage Box; Shay typed its password, a run never does) and VPS-local SFTP destinations, plus
+  manifest diffs of restores. It found #6039–#6046; backup, folder/in-place restore, SFTP, server
+  recovery and the Docker durability check (#4568) passed. Fixes are now checked with tests and
+  CI only; for another real-server check, ask Shay for a new box and rebuild it the same way.
 - **The `upstream` tag decides where a change goes** (Shay, Nov 13). A card tagged `upstream`
   is built for upstream: a branch from the upstream branch they take PRs on (Arkeep: `develop`),
   following their CONTRIBUTING.md, opened as a PR against the upstream repo. **Code only**
@@ -1435,6 +1450,98 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - Root Blade views can read resolved shared props (`$page['props']['features']`) to gate head tags with no extra query. A flag that changes mid-visit needs the component to add the tag client-side too (AniTrack #5715).
 - GO-2026-6278: when no tagged fix exists, `go get <module>@<fix sha>` gives the advisory's pseudo-version (Arkeep #5922).
 - The auto-mode classifier refuses `git reset --hard origin/<branch>`: sync with `git merge --ff-only`. PowerShell `New-Item -ItemType Junction` works where Git Bash's `cmd //c mklink /J` doesn't. Under strict up-to-date protection, the next PR's conflicts can be resolved early against the previous PR's branch (Nexus #80 → #83).
+
+## Working on the Mac (first maintenance there, Dec 1)
+
+- **Never run Arkeep's agent `go test` natively.** Its in-place restore tests restore to `/`, and
+  restic tried to replace the `/var` symlink (SIP refused, system intact, checked). Run the agent
+  suite in `golang:<go.work version>` on Linux; server, shared and GUI suites are fine natively.
+- **Shell is zsh:** it doesn't word-split variables, so `P="npx -y pnpm@10"; $P lint` and a
+  `$ARGS` of `--with a --with b` both fail. Use a function (`p(){ npx -y pnpm@10 "$@"; }`) or an array.
+- **Fresh Laravel checkouts have no `.env`** (MissingAppKeyException everywhere): `cp .env.example .env
+  && php artisan key:generate`, then rebuild (`VITE_APP_NAME` is baked in at build time; a build without
+  `.env` titles every page "Laravel" and fails SEO specs).
+- **Homebrew PHP 8.5:** `memory_limit=128M` (PHPUnit runs out, and `php -d` doesn't reach the processes
+  `artisan test` spawns), and its deprecation notices (`PDO::MYSQL_ATTR_SSL_CA`) are printed into
+  `artisan serve` responses, which breaks E2E. Add a scratch ini dir with `memory_limit=-1`,
+  `display_errors=stderr`, `error_reporting=E_ALL & ~E_DEPRECATED` via
+  `PHP_INI_SCAN_DIR="/opt/homebrew/etc/php/8.5/conf.d:<dir>"`.
+- **Composer on PHP 8.5 can lift an app past its server's PHP:** Dependabot's composer groups (and
+  `-W`) pulled Symfony 8.2 (PHP ≥ 8.4.1) into MVM, which stays installable on 8.3. Update the named
+  packages without `-W`, use `composer update 'symfony/*' --patch-only` for audit fixes, and check
+  each changed package's `require.php` against the server's PHP.
+- **Java:** `java` on PATH is x86_64 openjdk 23 under Rosetta; set
+  `JAVA_HOME=/usr/local/opt/openjdk/libexec/openjdk.jdk/Contents/Home`. Cold World Explorer
+  lint+test+assemble ≈ 7 min.
+- **Foreground waits** go to the background after ~3 min and chained `sleep` is blocked: wait on CI
+  with `run_in_background` or a Monitor loop that ends on any final state.
+- **Key presses:** specs pressing `Control+End`/`Control+Home` (AniTrack `blog-admin.spec`) fail
+  locally on macOS; use `ControlOrMeta` or trust Linux CI.
+- **Rust audit without cargo-audit:** POST every crates.io package in `Cargo.lock` to
+  `https://api.osv.dev/v1/querybatch`; it found 7 in-range RustSec fixes Dependabot didn't show
+  (ProjectTrucks #106). `cargo update -p <crate>` can silently do nothing: use `--precise <v>`.
+  For Tauri, `cargo update -p tauri-plugin-dialog --precise <latest>` moves the whole Tauri set when
+  a plugin pins an older `tauri-utils`.
+- **`gh pr merge` 502 can lose the push event**, not just leave the PR open: the PR showed MERGED
+  but no main CI run started, `--delete-branch` didn't run, and Forge's webhook had no delivery, so
+  MCPacks never deployed (#93, Dec 1). After any 502, check a main run started and the branch is gone.
+- **Dependabot Gradle runs** can fail with Maven Central 429s on every library and still open the
+  wrapper PR: read the failed run's log before assuming the libraries are current (World Explorer).
+- **cross-spawn GHSA-ghv9-86vm-4v8m** (critical, Windows batch files, published Dec 1) turned every
+  npm audit red at once; it's dev/build-only everywhere and in range (7.1.2). Check upstream first on forks.
+- GroundStation's parallel `npm test` can fail `new_business.test.js` (signup 404s) here and pass alone.
+- **The Mac sleeps during long runs:** a 1.5 h Panel E2E died with `net::ERR_NETWORK_IO_SUSPENDED`
+  and `gh` hit TLS timeouts. Wrap long local runs in `caffeinate -i` (Panel's full E2E then takes
+  4–11 min here, far faster than on the Windows PC).
+- Playwright turns the browser HTTP cache off whenever `page.route()`/`context.route()` is active, so
+  no E2E can see a cache hit then: assert the `Cache-Control` header instead (Panel #210).
+- **Filament 5.12.1+** (5.12.3 fixes the Nov 28 advisories): the required `*` is gone from fields'
+  accessible names (33 Panel locators used `name: 'Label*'`), and a Livewire test can only call a
+  schema action on a tab the page has built (`withQueryParams(['relation' => …])`) (Panel #222).
+- Query-count assertions must match MySQL's backtick quoting as well as SQLite's double quotes;
+  Panel's MySQL PHPUnit job caught one that could never fail (#211).
+- Panel on Homebrew PHP: `PhotoThumbnailsTest`'s noise JPEG is 3.9 MB here (other libjpeg) against
+  its 2 MB limit: a Mac-only failure. `/version.spec` fails in a `git worktree` (`.git` is a file).
+- **Still no scheduled task on the Mac (Dec 9):** both Mondays since the move (Nov 30, Dec 7) went
+  without a train until Shay asked in chat. A train started from chat ("execute the weekly
+  release stuff") is his OK for every train tag that run; the parent pushes them.
+- On macOS, `os.tmpdir()` reads `TMPDIR`: E2E isolation sets `TMPDIR` as well as `TEMP`/`TMP`.
+
+**Dec 9 train (late, 8 agents, ~1.5 h)**
+- **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
+  run since Dec 1) while the API said enabled, workflows `active`, githubstatus operational, and
+  other repos ran. No check suite from `github-actions` on the head commit, `actions/runs?head_sha`
+  = 0. More pushes don't help: card for Shay (#6280). Sync PR #13 and v0.13.2-pd.1 wait on it.
+- A sync can bring a **new** dependency with an open advisory (vue-i18n arrived in upstream
+  v0.13.1, high GHSA-9qc3-h48f-7h96): run `pnpm audit --audit-level high` in `gui/` before pushing
+  the sync PR and carry the bump as a fork patch (PATCHES.md row).
+- **Vite+ minors move the core version:** vite-plus 1.7.0 → core `8.3.8000`, 1.8.0 → `8.3.8001`,
+  1.9.0 → `8.4.0`. Dependabot's lone vite-plus bump fails "Expected @voidzero-dev/vite-plus-core@X":
+  set the `vite` alias and `overrides.vite` from `npm view vite-plus@<v> dependencies.vite`, then
+  `npm install` (Hub #78). **vue-tsc 3.4.0** fixes language-tools#6240 (AniTrack #164 dropped the
+  3.3.11 pin); Panel's and the Hub's pins can move to 3.4.x.
+- **Passkey libraries (Dec 4 advisories):** web-auth/webauthn-lib 5.3.18, cose-lib 4.9.0,
+  spomky-labs/cbor-php 3.5.0, pki-framework 1.6.4, all PHP ≥ 8.2: an in-range
+  `composer update` of those four in every app with passkeys (done: Hub, AniTrack, MVM; Panel via
+  Fortify 1.45 → laravel/passkeys 0.3).
+- **mysql2 3.26** refuses `caching_sha2_password` over plain TCP unless `ssl`, `serverPublicKey` or
+  `allowPublicKeyRetrieval` is set; only GroundStation's MySQL 8 CI job shows it (#152 held, #6298).
+- **ubuntu-latest → ubuntu-26.04 (20261207 image)** broke `npx playwright install --with-deps`
+  ("Unable to locate package fonts-unifont …", exit 100) on some runs; a rerun landed on the old
+  image and passed (MDG #67). If it sticks, pin `ubuntu-24.04` or drop `--with-deps`.
+- Dependabot may leave a group PR open after a hand-reproduced merge (Clerq #122, Nexus #91): close
+  it with "Folded into #n". It also opens a **new** group within minutes when newer patches are out
+  (MVM #64, Hub #80): `gh pr list` again before calling a repo done.
+- Ten Dependabot PRs opened at once on a self-hosted-runner repo all go red on E2E login timeouts
+  (Panel, Dec 6): their own CI says nothing about the packages; judge the folded branch's run.
+- A RustSec fix that "waits on the parent crate's release" may already be in range: check
+  `crates.io/api/v1/crates/<parent>/<ver>/dependencies` (sqlx-sqlite 0.9.1 allows
+  libsqlite3-sys < 0.41, so `cargo update -p libsqlite3-sys --precise 0.40.0` fixed #6158's advisory).
+- `pnpm audit --prod` lists dev paths too: read `findings[].paths` for what really ships (Nexus tar,
+  #6289).
+- Agents told to hand back during CI waits sometimes stop instead of resuming (World Explorer,
+  Nexus): the parent `TaskStop`s them and finishes the merge itself. Brief agents to wait with
+  `run_in_background` and resume, not hand back.
 
 ## Weekly maintenance (Monday run, before the release train)
 
