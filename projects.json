@@ -216,7 +216,8 @@
           "asset": "^arkeep-agent_darwin_arm64\\.tar\\.gz$"
         }
       ],
-      "status": "active"
+      "status": "retired",
+      "retiredOn": "2026-12-11"
     },
     {
       "name": "Minecraft VPS Manager",

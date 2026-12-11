@@ -25,8 +25,10 @@ source of truth for *how* work is done. Update it when the process changes.
 (sync, triage, build, release train, weekly maintenance), and the downloads page leaves it out. Its
 repo is archived and its local folder removed; if the folder ever reappears, don't onboard it, ask.
 A card that arrives with a retired app's tag goes to Not Now with a comment. Retired so far: Finance
-Dashboard (Nov 16; Shay uses an AI agent for his finances now). Its platform notes below still
-describe working code in the archived repo, so they stay.
+Dashboard (Nov 16; Shay uses an AI agent for his finances now) and Arkeep (Dec 11; no longer
+maintained: fork archived, sync PR #13 closed, its 13 cards parked in Not Now, GHCR images and
+past `-pd` releases left as they are). Their platform notes below still describe working code in
+the archived repos, so they stay; there are no forks in the registry now.
 To retire an app: open cards → Not Now with a comment, registry `status: "retired"` + `retiredOn`,
 `gh repo archive`, check the checkout for stashes, unpushed branches and **ignored data files**
 (Finance had Shay's real `finance.db` and spreadsheet in it) before deleting it, rebuild the page.
@@ -43,7 +45,7 @@ To retire an app: open cards → Not Now with a comment, registry `status: "reti
   **Private repos** under Platform notes.
 - **Platforms.** Priority order: **Web**, **Windows**, **macOS**. No Linux/mobile unless a card asks,
   except native **Android** apps (e.g. World Explorer), which ship a sideloadable `.apk` per release,
-  and self-hosted server apps (Arkeep), which ship Linux archives + Docker images (registry
+  and self-hosted server apps (Arkeep, retired), which ship Linux archives + Docker images (registry
   `downloads` list, see **Forks of upstream projects**).
 - **Signing.** Builds are unsigned. The downloads page explains the SmartScreen / Gatekeeper bypass.
 - **Repo owner.** App repos default to `PunterDigital`, but Shay may keep one on his personal account
@@ -1571,8 +1573,8 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   `Last-Modified` still moves (MDG, Nov 2).
 - Upstream PRs and issues we opened (`gh pr list -R <upstream> --author @me --state all`,
   same for issues): note each one's fate on its card (merged, changes asked, closed, a design
-  answer that unblocks a held card). Arkeep: PR #504 (#4569), issues #501–#503 (#4569, #4568,
-  #4567), opened Nov 23.
+  answer that unblocks a held card). Arkeep (retired Dec 11): PR #504 merged, issues #501/#502
+  closed, #503 (restore-testing design) left open upstream; no longer checked.
 - Forks (registry `upstream`, e.g. Arkeep): if upstream has a newer release than our last
   `-pd` base, open a `claude/sync-vX.Y.Z` PR merging that tag (merge commit), then release
   `vX.Y.Z-pd.1` on the train. A conflict with one of our patches becomes a card.
