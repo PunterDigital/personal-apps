@@ -608,7 +608,7 @@ For each card in Triage:
 **Laravel web apps (Forge-hosted)**
 - No desktop builds: CI is one ubuntu job (Pint, `npm run build`, Pest, Playwright E2E). Forge
   auto-deploys `main` on push, so every merge is a production deploy; check the live site after.
-  That covers Panel, MDG, Obsidian and AniTrack, just like GroundStation's own deploy (Shay, Oct 28).
+  That covers Panel, MDG, Obsidian, AniTrack and Stint, just like GroundStation's own deploy (Shay, Oct 28).
   A dependency bump on such an app is a production change too: AniTrack's Vue 3.5.44 advisory
   bump shipped broken SSR ("[object Promise]" in every page) until #3408. Its E2E now covers SSR.
   A release is a tag + GitHub Release with notes; registry entry is `platforms: ["web"]` + `webUrl`.
@@ -1569,6 +1569,8 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   client first (Stint `currentZoneName`).
 - `gh event listen --resource <PR url> --event com.github.pull_request.check_suite.status.changed.v1
   --timeout 25m` in a `run_in_background` call waits for CI without polling.
+- **A service worker behind Forge + Cloudflare**: `/sw.js` is kept for 186 days at the edge
+  (`max-age=16070400`), so register it as `/sw.js?v=<content hash>` (Stint `vite.config.ts`, PR #3).
 - PWAs can't put a widget on an iPhone or Android home screen: a token API plus Apple Shortcuts
   is the way (Stint Settings → Widgets).
 
