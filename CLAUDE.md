@@ -1564,6 +1564,11 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   Laravel apps. A `FormRequest` method named `after()` is Laravel's own validation hook.
 - The Mac's **global git email is the work one**: set a repo-local `user.email` (as in the other
   repos) before the first commit in a new project.
+- Chrome still reports old timezone names (`Asia/Calcutta`), and Ubuntu's PHP (CI, Forge) refuses
+  them because `tzdata-legacy` isn't installed; Homebrew's PHP accepts them. Translate in the
+  client first (Stint `currentZoneName`).
+- `gh event listen --resource <PR url> --event com.github.pull_request.check_suite.status.changed.v1
+  --timeout 25m` in a `run_in_background` call waits for CI without polling.
 - PWAs can't put a widget on an iPhone or Android home screen: a token API plus Apple Shortcuts
   is the way (Stint Settings → Widgets).
 
