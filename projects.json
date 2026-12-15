@@ -232,6 +232,20 @@
       "webUrl": "https://minecraft.shaypunter.co.uk/",
       "hosting": "forge",
       "status": "active"
+    },
+    {
+      "name": "Stint",
+      "slug": "stint",
+      "folder": "stint",
+      "repo": "PunterDigital/stint",
+      "tag": "stint",
+      "description": "A voice-first time tracker: say or type a task and the timer starts. The history shows how long things really take you, so the next time box is realistic.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": null,
+      "hosting": "forge",
+      "status": "hidden"
     }
   ]
 }

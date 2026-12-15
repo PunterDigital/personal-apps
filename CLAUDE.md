@@ -1545,6 +1545,28 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   Nexus): the parent `TaskStop`s them and finishes the merge itself. Brief agents to wait with
   `run_in_background` and resume, not hand back.
 
+**Dec 15: Stint built from nothing in one session** (5 builders, 2 reviewers, ~1.5 h)
+- What made five writers in one checkout work: the lead first commits a foundation (tables, routes with
+  stub controllers, `types.ts`, design tokens, `docs/SPEC.md`, a shared `parse-cases.json` fixture that
+  PHP and TypeScript both pass), then every agent owns a list of files and never runs git. The
+  first full E2E run after joining was green apart from the headless shell crash below.
+- Review before the first push, by agents that didn't build it and are told to **reproduce** each
+  finding: 25 real defects after everything was green (late offline stops storing wrong times,
+  a proxy's 403 deleting a queued start, the Back button back-dating a start).
+- **Signed-in pages need `Cache-Control: no-store, private`** in any app that trusts a time or
+  state from the page: Chrome's Back shows the old HTML from the HTTP cache.
+- Playwright's **headless shell crashes** ("Page crashed") on `SpeechRecognition.available()`: use
+  `channel: 'chromium'` (Stint `playwright.config.ts`).
+- Vitest through Vite+ with laravel-vite-plugin stops when `CI=true`: set `LARAVEL_BYPASS_ENV_CHECK=1`
+  on that step.
+- Dictation needs `microphone=(self)` in `Permissions-Policy`; the copied SecurityHeaders says `()`.
+- Fortify's login limiter gives a 500 on `email[]=x` (`Str::lower` of an array); check the other
+  Laravel apps. A `FormRequest` method named `after()` is Laravel's own validation hook.
+- The Mac's **global git email is the work one**: set a repo-local `user.email` (as in the other
+  repos) before the first commit in a new project.
+- PWAs can't put a widget on an iPhone or Android home screen: a token API plus Apple Shortcuts
+  is the way (Stint Settings → Widgets).
+
 ## Weekly maintenance (Monday run, before the release train)
 
 - Review and merge green Dependabot PRs (patch/minor); majors become cards.
