@@ -1507,6 +1507,10 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **Still no scheduled task on the Mac (Dec 9):** both Mondays since the move (Nov 30, Dec 7) went
   without a train until Shay asked in chat. A train started from chat ("execute the weekly
   release stuff") is his OK for every train tag that run; the parent pushes them.
+- **Playwright's browser build may be missing** ("Executable doesn't exist", every spec fails in 0 ms): look in
+  `~/Library/Caches/ms-playwright` for another build and point a throwaway config at it (`{ ...base, use: {
+  ...base.use, launchOptions: { executablePath } } }`, run with `-c`, never committed). Panel's 116 specs passed
+  on 1259 with 1255 pinned (#6396).
 - On macOS, `os.tmpdir()` reads `TMPDIR`: E2E isolation sets `TMPDIR` as well as `TEMP`/`TMP`.
 
 **Dec 9 train (late, 8 agents, ~1.5 h)**
