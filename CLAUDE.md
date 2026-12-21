@@ -21,6 +21,11 @@ source of truth for *how* work is done. Update it when the process changes.
 - Downloads page: https://punterdigital.github.io/personal-apps/
 - GroundStation project: **Personal Apps** (project_id `8`)
 
+**Interactive-only projects.** A registry entry with `interactiveOnly: true` (2027 OS, Dec 21:
+Shay's private 2027 planning, a phased Q&A with him) is worked on only in sessions he starts in
+that folder. Scheduled runs skip it in every step except checking the folder exists: no sync, no
+cards, no tags, no builds, no releases, no reading its files. Its own `CLAUDE.md` holds the rules.
+
 **Retired apps.** A registry entry with `status: "retired"` is decommissioned: skip it in every step
 (sync, triage, build, release train, weekly maintenance), and the downloads page leaves it out. Its
 repo is archived and its local folder removed; if the folder ever reappears, don't onboard it, ask.

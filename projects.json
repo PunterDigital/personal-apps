@@ -246,6 +246,19 @@
       "webUrl": "https://stint.shaypunter.co.uk/",
       "hosting": "forge",
       "status": "active"
+    },
+    {
+      "name": "2027 OS",
+      "slug": "2027-os",
+      "folder": "2027-os",
+      "repo": "PunterDigital/2027-os",
+      "tag": null,
+      "description": "Private planning workspace. Interactive sessions only.",
+      "platforms": [],
+      "webUrl": null,
+      "private": true,
+      "status": "hidden",
+      "interactiveOnly": true
     }
   ]
 }
