@@ -1532,6 +1532,13 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   run. Rerun it once. If Shay says to skip it, the check is still required: ask him before `gh pr merge --admin` (Nexus #97).
 - **A Cloudflare cache rule with "ignore cache-control" and a 1-year edge TTL keeps 404s too** (#6458). After any cache rule, ask
   twice for a missing `/build/assets/` file: the second answer must not be `cf-cache-status: HIT`.
+- **After any Cloudflare rule change, check normal pages too** (#6475). AniTrack's `/build/` rule matched every page: `/`,
+  `/login` and `/version` came back `cf-cache-status: HIT` with a one-year max-age and no `Set-Cookie`, so new visitors got a 419
+  at sign-in, and a signed-in person's page could be stored for others. The run that accepted "done" had only checked build files.
+  Pages must say `DYNAMIC` or `BYPASS`, and `/login` must set a session cookie.
+- **`/version` still old after a merge:** look at its `cf-cache-status` and ask again with a query string (`/version?r=1`)
+  before calling the Forge deploy failed.
+- macOS has no `timeout` command.
 
 **Dec 9 train (late, 8 agents, ~1.5 h)**
 - **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
