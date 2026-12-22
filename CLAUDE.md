@@ -1545,6 +1545,10 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **`/version` still old after a merge:** look at its `cf-cache-status` and ask again with a query string (`/version?r=1`)
   before calling the Forge deploy failed.
 - macOS has no `timeout` command.
+- **The removal safety check reads heredocs too** (#6116): a Bash call that only *writes* a file is refused when its text holds
+  `rm -f "$DIR/$1"`. Write shell-script code with the Write tool, and guard the paths in it (`"${DIR:?}/${1:?}"`), which is
+  safer on the server as well. In scratch commands use a fresh folder per attempt instead of clearing one.
+- `page.goto()` to the same address with another `#hash` doesn't reload the page: use `page.reload()` (#6116).
 
 **Dec 9 train (late, 8 agents, ~1.5 h)**
 - **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
