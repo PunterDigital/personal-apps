@@ -67,8 +67,8 @@ To retire an app: open cards → Not Now with a comment, registry `status: "reti
   only (Homebrew; run 8.4-only steps in `php:8.4-cli`), Composer, Go, Rust (rustup), Docker Desktop
   (`desktop-linux` context; start it with `open -ga Docker`; ports published on 127.0.0.1 reach the
   host here), JDK 23 + Temurin 11, Android SDK in `~/Library/Android/sdk`. macOS builds can now run
-  locally; Windows builds and the ProjectTrucks CDP E2E are CI-only. There was **no scheduled task**
-  on the Mac on Dec 1, so no unattended runs happened after the move until one was created.
+  locally; Windows builds and the ProjectTrucks CDP E2E are CI-only. No unattended runs
+  happened here between the move and Dec 22, when Shay had `personal-apps-run` created on the Mac.
   The notes below about `E:`, Git Bash/MSYS, PowerShell, pvm and Windows paths describe the old PC.
 - **Old machine (Windows PC, until Nov 26).** Windows 11, Node 24, git, gh, PHP 8.3 (default) and 8.4 + Composer (via pvm; the
   `composer` shim always uses 8.3, so for 8.4 run `php <8.4 dir>/composer/composer.phar`), Docker, and
@@ -157,7 +157,7 @@ the tag the next time the card is touched. Only one `priority:` tag per card: re
 ## Scheduled run procedure
 
 Runs every 2 hours, 09:00–23:00 local, plus 00:00 (scheduled task `personal-apps-run`, cron
-`0 0,9/2 * * *`). Each run:
+`0 0,9-23/2 * * *`, in the Claude app on the Mac: it needs the app open and the Mac awake). Each run:
 
 0. **Lock.** If `ops/run.lock` exists and is < 3h old, another run is active: log and exit. Otherwise
    write the lock (timestamp) and delete it at the end, success or failure.
@@ -1516,7 +1516,7 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   Panel's MySQL PHPUnit job caught one that could never fail (#211).
 - Panel on Homebrew PHP: `PhotoThumbnailsTest`'s noise JPEG is 3.9 MB here (other libjpeg) against
   its 2 MB limit: a Mac-only failure. `/version.spec` fails in a `git worktree` (`.git` is a file).
-- **Still no scheduled task on the Mac (Dec 9):** both Mondays since the move (Nov 30, Dec 7) went
+- **No scheduled task on the Mac until Dec 22:** both Mondays after the move (Nov 30, Dec 7) went
   without a train until Shay asked in chat. A train started from chat ("execute the weekly
   release stuff") is his OK for every train tag that run; the parent pushes them.
 - **Playwright's browser build may be missing** ("Executable doesn't exist", every spec fails in 0 ms): look in
