@@ -1523,6 +1523,12 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   `~/Library/Caches/ms-playwright` for another build and point a throwaway config at it (`{ ...base, use: {
   ...base.use, launchOptions: { executablePath } } }`, run with `-c`, never committed). Panel's 116 specs passed
   on 1259 with 1255 pinned (#6396).
+- **Split an E2E suite over the Mac's cores** (MVM #6115: 30 specs in ~25 s instead of ~1 min): three
+  `npx playwright test --shard=n/3` at once, each with its own `TMPDIR`, `E2E_PORT`, `E2E_DB` and `--output`.
+  Only for apps whose sessions, cache and files all sit in those (MVM's do). The throwaway config must sit in the
+  project folder (delete it afterwards) and needs `webServer.cwd` if it's elsewhere.
+- Specs of one admin share the per-user start limit (MVM: 5 a minute) as well as Fortify's login limit: one seeded
+  admin per test (#6115).
 - On macOS, `os.tmpdir()` reads `TMPDIR`: E2E isolation sets `TMPDIR` as well as `TEMP`/`TMP`.
 
 - **World Explorer has no local emulator on the Mac** (Dec 22): only an x86_64 image is installed, which can't run on
