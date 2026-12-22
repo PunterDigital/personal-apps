@@ -38,7 +38,7 @@ board and then claude picks it up"). Three differences:
 repo is archived and its local folder removed; if the folder ever reappears, don't onboard it, ask.
 A card that arrives with a retired app's tag goes to Not Now with a comment. Retired so far: Finance
 Dashboard (Nov 16; Shay uses an AI agent for his finances now) and Arkeep (Dec 11; no longer
-maintained: fork archived, sync PR #13 closed, its 13 cards parked in Not Now, GHCR images and
+maintained: fork archived, sync PR #13 closed, its 13 open cards trashed Dec 22 at Shay's request, GHCR images and
 past `-pd` releases left as they are). Their platform notes below still describe working code in
 the archived repos, so they stay; there are no forks in the registry now.
 To retire an app: open cards → Not Now with a comment, registry `status: "retired"` + `retiredOn`,
