@@ -1525,6 +1525,14 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   on 1259 with 1255 pinned (#6396).
 - On macOS, `os.tmpdir()` reads `TMPDIR`: E2E isolation sets `TMPDIR` as well as `TEMP`/`TMP`.
 
+- **World Explorer has no local emulator on the Mac** (Dec 22): only an x86_64 image is installed, which can't run on
+  Apple silicon. The device tests ran in CI (~10 min a round); its `e2e-reports` artifact now has the fog pictures
+  and `fog-timings.txt`.
+- **macOS runner capacity:** a job "not acquired by Runner of type hosted" ends after 15 min with no steps
+  run. Rerun it once. If Shay says to skip it, the check is still required: ask him before `gh pr merge --admin` (Nexus #97).
+- **A Cloudflare cache rule with "ignore cache-control" and a 1-year edge TTL keeps 404s too** (#6458). After any cache rule, ask
+  twice for a missing `/build/assets/` file: the second answer must not be `cf-cache-status: HIT`.
+
 **Dec 9 train (late, 8 agents, ~1.5 h)**
 - **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
   run since Dec 1) while the API said enabled, workflows `active`, githubstatus operational, and
