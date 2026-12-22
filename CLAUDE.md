@@ -21,10 +21,16 @@ source of truth for *how* work is done. Update it when the process changes.
 - Downloads page: https://punterdigital.github.io/personal-apps/
 - GroundStation project: **Personal Apps** (project_id `8`)
 
-**Interactive-only projects.** A registry entry with `interactiveOnly: true` (2027 OS, Dec 21:
-Shay's private 2027 planning, a phased Q&A with him) is worked on only in sessions he starts in
-that folder. Scheduled runs skip it in every step except checking the folder exists: no sync, no
-cards, no tags, no builds, no releases, no reading its files. Its own `CLAUDE.md` holds the rules.
+**2027 OS** (`2027-os/`, tag `2027 os`, private repo) is Shay's planning dashboard. Its features go
+through the board like every other app (Shay, Dec 22: "I can just make a thing in the groundstation
+board and then claude picks it up"). Three differences:
+- The repo also holds his private planning files (`planning/`, `docs/assumptions.md`). Runs don't read
+  or change them; `SPEC.md` and its `CLAUDE.md` are enough to build from. Never copy anything
+  from them to a card, a log, a screenshot or this public repo.
+- Until the first version exists (Phase 6, built with Shay in his own session), triage its cards but
+  don't build them: leave them in Ready with a comment.
+- A card that goes against the "Main decisions" in its `SPEC.md` (streaks, red overdue markers,
+  reminders) goes to Needs Info first, with the reason that decision was made.
 
 **Retired apps.** A registry entry with `status: "retired"` is decommissioned: skip it in every step
 (sync, triage, build, release train, weekly maintenance), and the downloads page leaves it out. Its
