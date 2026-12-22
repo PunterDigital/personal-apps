@@ -27,9 +27,9 @@ board and then claude picks it up"). Three differences:
 - The repo also holds his private planning files (`planning/`, `docs/assumptions.md`). Runs don't read
   or change them; `SPEC.md` and its `CLAUDE.md` are enough to build from. Never copy anything
   from them to a card, a log, a screenshot or this public repo.
-- Version 1 is built from its cards too (#6435–#6438 in order, then #6439; Shay, Dec 22). #6440 and
-  #6441 stay on hold until he has done one weekly review in the app. The real import file comes from
-  the private planning files, so it is made in a session with him; runs use made-up data.
+- Live since Dec 22 at os.shaypunter.co.uk; a merge deploys it in under a minute. It stays `status: "hidden"`
+  (off the downloads page). #6440 and #6441 stay on hold until he has done one weekly review in the app.
+  Runs use made-up data and never sign in on the live site.
 - A card that goes against the "Main decisions" in its `SPEC.md` (streaks, red overdue markers,
   reminders) goes to Needs Info first, with the reason that decision was made.
 
