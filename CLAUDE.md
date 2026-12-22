@@ -1530,6 +1530,11 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - Specs of one admin share the per-user start limit (MVM: 5 a minute) as well as Fortify's login limit: one seeded
   admin per test (#6115).
 - On macOS, `os.tmpdir()` reads `TMPDIR`: E2E isolation sets `TMPDIR` as well as `TEMP`/`TMP`.
+- **Lighter pages** (AniTrack #6405/#6406): Ziggy's `@routes` prints its 19 KB `route()` on every page even when the bundle has
+  it: `ziggy.skip-route-function` plus `window.route` saved ~6 KB compressed a page. Measure before splitting code: a part that
+  shares a component with something on screen saves nothing. Break the saved live HTML down by prop first; one filter list was 40% of a page.
+- **Hydration mismatches** only show for visitors unlike the server: load SSR pages in E2E with `locale: 'de-DE'`, a far
+  `timezoneId` and a shifted `Date.now` (AniTrack `ssr.spec.ts`). Usual causes: `toLocaleString()` without a locale, dates without a `timeZone`, `Date.now()` in a render.
 
 - **World Explorer has no local emulator on the Mac** (Dec 22): only an x86_64 image is installed, which can't run on
   Apple silicon. The device tests ran in CI (~10 min a round); its `e2e-reports` artifact now has the fog pictures
