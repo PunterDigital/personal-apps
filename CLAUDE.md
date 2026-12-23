@@ -1536,6 +1536,11 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **Hydration mismatches** only show for visitors unlike the server: load SSR pages in E2E with `locale: 'de-DE'`, a far
   `timezoneId` and a shifted `Date.now` (AniTrack `ssr.spec.ts`). Usual causes: `toLocaleString()` without a locale, dates without a `timeZone`, `Date.now()` in a render.
 
+- **Slow-connection measurements** (AniTrack #6509/#6510): run one process per page side by side (each has its own simulated line), and the
+  workflow as one job per page (5 min instead of 30). First refuse one kind of file and see what it costs. A page that never becomes usable in
+  the tool may be the tool: separate timers delivered a file's end before its last piece, and the script broke with "Unexpected end of input".
+- **CSS inside the HTML on a first visit** saves a round trip (AniTrack `App\Support\PageStyles`, #6510): a cookie with the file's name says the browser has it.
+
 - **World Explorer has no local emulator on the Mac** (Dec 22): only an x86_64 image is installed, which can't run on
   Apple silicon. The device tests ran in CI (~10 min a round); its `e2e-reports` artifact now has the fog pictures
   and `fog-timings.txt`.
