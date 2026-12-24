@@ -1591,6 +1591,8 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   the app show a failed backup on a page.
 - **Try a Minecraft change on the real jars before writing the code** (MVM #6553): only that showed that Vanilla won't start on a
   world Paper 26.x has converted.
+- **Prove a clean-up removed nothing the server needs** (MVM #6555): start the kept server again from its save in a second container with
+  `--network none`. With a network, Minecraft, Paper and Fabric can quietly download what is missing.
 - **Piping a tree into a container from the Mac:** `COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata …`. Without it, hidden `._*`
   files come along; GroundStation ran them as migrations and its test hung for ten minutes (#6298). Give such runs a `timeout` inside
   the container, and don't pipe their output through `tail` only: nothing shows until the end. In zsh, quote `--exclude` patterns with a `*`.
