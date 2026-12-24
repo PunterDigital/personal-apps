@@ -1580,6 +1580,13 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   URL, so never log or show them when the URL is a secret (a webhook).
 - **PHPUnit in parts without ParaTest** (MVM, 720 tests in 6 s): three copies of `phpunit.xml`, each with every third test file as
   `<file>`, absolute paths, and its own `TMPDIR` and `--cache-directory`, next to PHPStan and the type check. Then the E2E shards.
+- **Livewire Blaze (Flux) pages break after a Forge deploy** when compiled views are in `storage/framework/views` (2027 OS #6594): Livewire
+  names them the same in every release, they hold full paths into the old one, and opcache keeps running it: a 500 on signed-in pages while
+  `/login` and `/version` look fine. Set `view.compiled` to `base_path('bootstrap/cache/views')`. To reproduce it: one `php -S` server with
+  opcache on, two release folders, and a second visit after 3 s (opcache skips files younger than 2 s).
+- **"It works live" needs proof from the live site.** 2027 OS's daily backup copied a SQLite file, the live site runs on another database, and it
+  failed unseen for two days while a card said it was done. Ask Shay which database a new Forge site uses, run CI on it, and have
+  the app show a failed backup on a page.
 - **Try a Minecraft change on the real jars before writing the code** (MVM #6553): only that showed that Vanilla won't start on a
   world Paper 26.x has converted.
 
