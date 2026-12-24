@@ -1589,6 +1589,13 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   the app show a failed backup on a page.
 - **Try a Minecraft change on the real jars before writing the code** (MVM #6553): only that showed that Vanilla won't start on a
   world Paper 26.x has converted.
+- **Piping a tree into a container from the Mac:** `COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata …`. Without it, hidden `._*`
+  files come along; GroundStation ran them as migrations and its test hung for ten minutes (#6298). Give such runs a `timeout` inside
+  the container, and don't pipe their output through `tail` only: nothing shows until the end. In zsh, quote `--exclude` patterns with a `*`.
+- **GroundStation: mysql2 stays below 3.26 until production has `DB_SSL=true`** (#6298, held in `package.json` and `dependabot.yml`).
+  Its CI passes on newer versions, so green CI is no reason to lift it.
+- **Changing files on a VPS that runs other people's plugins:** do it as the service's user (`runuser`), not root, and never follow a link
+  (MVM `LiveFiles`, #6496).
 
 **Dec 9 train (late, 8 agents, ~1.5 h)**
 - **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
