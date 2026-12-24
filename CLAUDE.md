@@ -1575,6 +1575,14 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   safer on the server as well. In scratch commands use a fresh folder per attempt instead of clearing one.
 - `page.goto()` to the same address with another `#hash` doesn't reload the page: use `page.reload()` (#6116).
 
+- **A saved secret with Laravel's `encrypted` cast can't be replaced after an APP_KEY change** (MVM #6545): Eloquent decrypts the
+  old value to see whether it changed, and the save is a 500. Write a new row instead. Guzzle's error messages hold the whole
+  URL, so never log or show them when the URL is a secret (a webhook).
+- **PHPUnit in parts without ParaTest** (MVM, 720 tests in 6 s): three copies of `phpunit.xml`, each with every third test file as
+  `<file>`, absolute paths, and its own `TMPDIR` and `--cache-directory`, next to PHPStan and the type check. Then the E2E shards.
+- **Try a Minecraft change on the real jars before writing the code** (MVM #6553): only that showed that Vanilla won't start on a
+  world Paper 26.x has converted.
+
 **Dec 9 train (late, 8 agents, ~1.5 h)**
 - **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
   run since Dec 1) while the API said enabled, workflows `active`, githubstatus operational, and
