@@ -1555,6 +1555,13 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **`/version` still old after a merge:** look at its `cf-cache-status` and ask again with a query string (`/version?r=1`)
   before calling the Forge deploy failed.
 - macOS has no `timeout` command.
+- **The Mac can sleep in the middle of a run** (Dec 23, on battery: 21:33 to 23:28). A `git fetch` that was open then hung for
+  good. Start a run with `caffeinate -i -t 5400` in the background, fetch the repos in parallel, and give git a stall limit
+  (`git -c http.lowSpeedLimit=1 -c http.lowSpeedTime=30 fetch`). After a long gap, refresh the lock's time first.
+- Don't run ESLint next to Playwright in one checkout: it dies with ENOENT when `test-results` disappears under it (MCPacks #6160).
+- **tar 8 has no streams** (#6289): `x.pipe(tar.extract(…))` breaks, only calls with `file` or `input` work. Before overriding tar in
+  another repo, grep its parents. Nexus patches node-pre-gyp and lifts node-gyp to 13. A pnpm install test needs
+  `--config.side-effects-cache=false`, or the install scripts are skipped.
 - **The removal safety check reads heredocs too** (#6116): a Bash call that only *writes* a file is refused when its text holds
   `rm -f "$DIR/$1"`. Write shell-script code with the Write tool, and guard the paths in it (`"${DIR:?}/${1:?}"`), which is
   safer on the server as well. In scratch commands use a fresh folder per attempt instead of clearing one.
