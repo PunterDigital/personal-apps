@@ -1592,8 +1592,9 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **Piping a tree into a container from the Mac:** `COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata …`. Without it, hidden `._*`
   files come along; GroundStation ran them as migrations and its test hung for ten minutes (#6298). Give such runs a `timeout` inside
   the container, and don't pipe their output through `tail` only: nothing shows until the end. In zsh, quote `--exclude` patterns with a `*`.
-- **GroundStation: mysql2 stays below 3.26 until production has `DB_SSL=true`** (#6298, held in `package.json` and `dependabot.yml`).
-  Its CI passes on newer versions, so green CI is no reason to lift it.
+- **GroundStation needs `DB_SSL=true` in Easypanel** (on since Dec 24, #6608): mysql2 3.26+ can't sign in to its MySQL without it. Check
+  `dbEncrypted: true` on `/version` after any change to its environment (#6609). A setting that a later update depends on gets a
+  live check like this first: a typo in its name shows no error.
 - **Changing files on a VPS that runs other people's plugins:** do it as the service's user (`runuser`), not root, and never follow a link
   (MVM `LiveFiles`, #6496).
 
