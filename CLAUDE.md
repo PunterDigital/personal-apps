@@ -1599,6 +1599,10 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   live check like this first: a typo in its name shows no error.
 - **Changing files on a VPS that runs other people's plugins:** do it as the service's user (`runuser`), not root, and never follow a link
   (MVM `LiveFiles`, #6496).
+- **Scanning an image without a scanner** (#6618): `docker scout` needs a Docker login here. List every `package.json` in the image and
+  POST the names and versions to `https://api.osv.dev/v1/querybatch`, on the old image too, to see that the findings go away.
+- **GroundStation's suites in 35 s on the Mac** (#6604): four `node tests/run.js <every 4th file>` next to three Playwright shards, each shard
+  with its own `E2E_PORT`, `DB_PATH`, `UPLOADS_DIR` and `TMPDIR` through a throwaway config (skip `reset-data.js`, it clears a shared folder).
 
 **Dec 9 train (late, 8 agents, ~1.5 h)**
 - **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
