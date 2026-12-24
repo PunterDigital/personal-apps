@@ -225,6 +225,8 @@ For each card in Triage:
      `🤖 Claude: Triaged.` + acceptance criteria (bullets) + size (S ≤ 1 run, M ≤ 3 runs, L = split)
      + priority with a one-line reason
      + planned approach in 1–3 lines. Tag `claude`, `size: x` and `priority: x` (see **Priority**).
+     AniTrack: a new user-facing feature needs a feature flag (its `CLAUDE.md`). Say so in the criteria, and open a
+     Needs Info card for switching it on once it is live (#6603, #6636).
    - **Needs Info** — real ambiguity that changes what gets built. Comment with numbered questions,
      each with Claude's recommended default ("If you don't mind, I'll do X"). Tag `needs answer`.
      When Claude creates a card that needs an answer, the description holds the context and the
