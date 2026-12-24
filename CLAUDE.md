@@ -1546,6 +1546,14 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   and `fog-timings.txt`.
 - **macOS runner capacity:** a job "not acquired by Runner of type hosted" ends after 15 min with no steps
   run. Rerun it once. If Shay says to skip it, the check is still required: ask him before `gh pr merge --admin` (Nexus #97).
+- **Nexus has no macOS job on GitHub since Dec 24** (Shay, in chat; he's setting up a separate Mac runner). CI and
+  `release.yml` build Windows only, and this Mac builds the `.dmg` files. Release order: merge the bump, on that commit
+  `scripts/release-mac.sh build`, push the tag, wait for the Release workflow, `scripts/release-mac.sh upload`, then
+  check all 8 assets before the downloads page is rebuilt. The other apps with Mac builds still use GitHub's runners.
+- **macOS password windows from test builds** (Nexus, Dec 24): a freshly packaged, ad-hoc signed app that uses `safeStorage` makes
+  macOS ask for the login password for its keychain entry, once per running copy; stacked, they got stuck on Shay's screen
+  (`killall -9 SecurityAgent` clears them). Desktop apps' test profiles need `use-mock-keychain` before any packaged E2E here.
+- In a script with a background `caffeinate`, a bare `wait` waits for it too: start it in its own subshell.
 - **A Cloudflare cache rule with "ignore cache-control" and a 1-year edge TTL keeps 404s too** (#6458). After any cache rule, ask
   twice for a missing `/build/assets/` file: the second answer must not be `cf-cache-status: HIT`.
 - **After any Cloudflare rule change, check normal pages too** (#6475). AniTrack's `/build/` rule matched every page: `/`,
