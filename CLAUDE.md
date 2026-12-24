@@ -1814,6 +1814,10 @@ spinning since Nov 22, PID 43464): put it on a Shay card (#5481).
 - Dev containers (compose files, `docker run -p`) publish ports on `127.0.0.1` only, never
   `0.0.0.0`: this PC is reachable over IPv6 (Shay, #2635). Fix any managed project that doesn't.
 - Never mark something done that wasn't verified. If E2E couldn't be done, say so on the card.
+- **Every problem you find but don't fix gets its own card in the same session** (Shay, Dec 24: "log a card so its
+  tracked"). This goes for scheduled runs and interactive sessions. A line in the run log, a PR or the closing message
+  isn't enough. Check the board for an existing card first, confirm the problem with a quick test if you can (say on
+  the card if you couldn't), triage it as usual, and give the card's number wherever you mention the problem.
 - Never run `git checkout -- .` / `git restore .` / `git stash` "to be safe" in a project with
   uncommitted work: it threw away a whole card's edits mid-run (GroundStation #3054; redone
   from the scratchpad edit scripts). Keep edits as idempotent `.mjs` scripts in the scratchpad
