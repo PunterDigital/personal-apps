@@ -1499,6 +1499,10 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   origin/main` is safe only when `git diff --quiet origin/main <old base>` says the trees are the same. A PR that conflicts gets no CI run.
 - *Tests:* CI's fonts are wider than the Mac's, so "fits on one line" needs room. `aria-disabled` keeps keyboard focus, `disabled` drops it.
   Don't remove a Playwright route while a request is in flight. `blog-admin.spec` fails on the Mac only (`Control+End`).
+- *CI:* `gh pr checks` lists nothing for a PR that conflicts, and `--watch` can end with "no checks reported" right after a push: neither is
+  green. A green E2E check can hide a retry: search its log for ✘.
+- *E2E:* `artisan serve` answers one request at a time, so a reload hides bugs about leaving a page: go to `about:blank`. "webServer was not
+  able to start" can be a duplicate username in `E2ESeeder`.
 - *Shell:* `git show $B:app/…` fails in zsh (`:a` is a modifier): write `"${B}:app/…"`. macOS `sed` has no `\|`. `npm run build | tail && …` hides
   a failed build: `set -o pipefail`.
 
