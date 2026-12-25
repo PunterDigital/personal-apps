@@ -1347,7 +1347,8 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
   for the file to go, then rewrites it every 30 min with "interactive batch" in it). A run's
   session may leave its lock behind after it finishes: check `list_sessions`, then take it.
   Remove the lock at the end so the next scheduled run picks up what's left in Testing & CI.
-- **One agent per project**, never two in one checkout; one agent can take several small apps.
+- **Several agents per project where possible** (Shay, Dec 24), split by files, never two in one checkout: see
+  "Dec 24–25" below. One agent can also take several small apps.
   Cross-project cards (#5533, #5703) get one part per app agent, and the parent moves the card.
   A shared brief file in the scratchpad (rules, columns, port range per agent, report format)
   keeps prompts short. The parent owns the lock, run log, playbook, releases and notifications;
@@ -1466,6 +1467,40 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - Root Blade views can read resolved shared props (`$page['props']['features']`) to gate head tags with no extra query. A flag that changes mid-visit needs the component to add the tag client-side too (AniTrack #5715).
 - GO-2026-6278: when no tagged fix exists, `go get <module>@<fix sha>` gives the advisory's pseudo-version (Arkeep #5922).
 - The auto-mode classifier refuses `git reset --hard origin/<branch>`: sync with `git merge --ff-only`. PowerShell `New-Item -ItemType Junction` works where Git Bash's `cmd //c mklink /J` doesn't. Under strict up-to-date protection, the next PR's conflicts can be resolved early against the previous PR's branch (Nexus #80 → #83).
+
+**Dec 24–25 (11 agents on two apps: 6 on AniTrack, 5 on MVM, 89 cards in ~3 h)**
+- **Setup:** a full copy per agent (`cp -Rc <app> <scratchpad>/work/<agent>`, instant on APFS, own `node_modules` and `vendor`; no
+  worktrees, `.git` is then a file and `/version` breaks), and an env file per copy with its own ports, `TMPDIR`, `E2E_DB` and PHP
+  ini folder. Lanes by files, not by priority; the critical card of a lane ships alone and first.
+- `scripts/team/heavy <cmd>` limits builds and E2E to 4 at once on the Mac; `scripts/team/merge-lock take|free|who <app> <agent>` gives
+  one merge at a time per app (set `TEAM_DIR`). The lock goes to whoever polls first, so **the lead sets the merge order** once more than two wait.
+- **Fewer merges:** every merge costs the others a merge of main and a CI run. Agents build their cards as a stack and merge only the last PR,
+  closing the earlier ones as "Merged as part of #n". That turned ~20 deploys into ~8.
+- **Auto mode refuses some merges** ("Destructive or Unwanted Actions"), for some agents and not others, even after Shay's yes in chat. Nobody
+  tries another route. What ended it: Shay adding the allow rule `Bash(gh pr merge *)`. Ask for that rule **before** starting a team, and run
+  `gh pr merge` alone, never chained with other commands.
+- **Agent flagged by the safety check without a reason:** pause it, read its commands from its transcript with a script (never the whole
+  file) and the code it merged or wants to merge, then let it go on.
+- **The lead reviews** what deletes or replaces people's data before it merges. It found a kept world noted with the wrong modpack, and a
+  privacy text that promised an erasure the app doesn't do.
+- Agents can't reach each other by name, only by id: put the ids in the brief or send them round. An agent that waits for another one's merge
+  may have nothing left running to wake it: watch the PR and message it.
+
+**Lessons from that night**
+- *AniTrack:* run `size-limits.spec.ts` after merging main, before pushing: two PRs that each fit can go over together. Two `codeSplitting`
+  blocks in `vite.config.ts` move Vue into its own file (5–9 KB more a page). `changeProps()` (`tests/e2e/pageProps.ts`) with `page.clock` makes
+  time zone and calendar tests independent of the day.
+- *Inertia:* Back rebuilds the page and drops typed text. `form.clearErrors` must be called on the form. `router.replace()` inside a `before`
+  event is dropped (use `history.replaceState`). The scroll place survives a reload only when the address is spelled as Laravel writes it.
+- *Laravel:* unnamed `throttle:10,1` limits of one user share one counter: name each limit. `errors::404` of the framework wins over a `4xx` view.
+- *Worlds (MVM):* what a world ran on is noted by the stop that saved it, never filled in later from the server's current settings. When a
+  delete waits on another machine, do the checks under the shared lock, claim the one item, and release the lock before the slow part.
+- *Git:* `git config rerere.enabled true` and a trial merge solve later conflicts in advance. After a squash merge, `git merge -s ours
+  origin/main` is safe only when `git diff --quiet origin/main <old base>` says the trees are the same. A PR that conflicts gets no CI run.
+- *Tests:* CI's fonts are wider than the Mac's, so "fits on one line" needs room. `aria-disabled` keeps keyboard focus, `disabled` drops it.
+  Don't remove a Playwright route while a request is in flight. `blog-admin.spec` fails on the Mac only (`Control+End`).
+- *Shell:* `git show $B:app/…` fails in zsh (`:a` is a modifier): write `"${B}:app/…"`. macOS `sed` has no `\|`. `npm run build | tail && …` hides
+  a failed build: `set -o pipefail`.
 
 ## Working on the Mac (first maintenance there, Dec 1)
 

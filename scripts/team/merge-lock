@@ -1,0 +1,9 @@
+#!/bin/bash
+# merge-lock take|free|who <anitrack|mvm> <agent>
+T=${TEAM_DIR:?set TEAM_DIR to a folder in the scratchpad}
+mkdir -p "$T/locks"; D=$T/locks/${2:?app}
+case $1 in
+ take) for _ in $(seq 1 1080); do mkdir "$D" 2>/dev/null && { echo "$3 $(date +%H:%M:%S)" > "$D/owner"; echo "LOCK TAKEN by $3"; exit 0; }; grep -q "^$3 " "$D/owner" 2>/dev/null && { echo "already yours"; exit 0; }; sleep 5; done; echo "TIMEOUT, held by $(cat $D/owner)"; exit 1;;
+ free) grep -q "^$3 " "$D/owner" 2>/dev/null || { echo "not yours: $(cat $D/owner 2>/dev/null)"; exit 1; }; rm -f "$D/owner"; rmdir "$D"; echo freed;;
+ who) cat "$D/owner" 2>/dev/null || echo free;;
+esac
