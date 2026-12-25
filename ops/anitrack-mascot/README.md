@@ -317,6 +317,44 @@ Leave out: other people, text, letters, logos, watermarks. Each hand has five fi
 
 > "I lost the page. I never lose the page."
 
+### Icon
+
+**For:** the browser tab, app icons, the header and the Chrome extension. Settings: 1:1, 2K.
+
+```text
+A square app icon in a bold, simplified anime style. The face of one woman fills almost the whole square: the crop is tight, from just above her hair to just below her chin. She faces the viewer directly, centred.
+
+Image 1 is the character sheet of this woman, Shiori. Take her face, hair and hair flower from image 1. Do not copy its clothes, pose, layout or background. Draw her once.
+
+Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
+
+Made to be readable at a very small size: large eyes, thick clean dark outlines, few hair strands, flat colours, strong contrast between the silver-white hair and the background. A happy open-mouthed smile.
+
+Background: one flat, solid, bright indigo colour from edge to edge. No gradient, no pattern, no border, no rounded corners.
+
+Leave out: other people, text, letters, logos, watermarks, hands, props.
+```
+
+### Share picture
+
+**For:** the preview of shared links. `scripts/share-picture.mjs` in the AniTrack repo puts the words on it. Settings: 16:9, 2K.
+
+```text
+A wide 16:9 anime illustration for a website banner. One woman stands in the right third of the picture, seen from the waist up. The left 60 percent is an almost plain, very dark navy background.
+
+Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair flower, earrings, clothes and drawing style from image 1. Do not copy its pose, layout or background. Draw her once.
+
+Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
+
+Outfit: the white dress, light lavender-blue cardigan with long sleeves and pearl choker from image 1.
+
+Scene: a very dark navy night sky with a few tiny faint stars and a soft indigo glow behind her. She smiles happily at the viewer and holds up her bookmark beside her face with one hand, as if showing it. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo with one small pearl on the end. Soft light falls on her face.
+
+Drawing style: clean modern anime illustration, crisp thin line art, soft cel shading.
+
+Leave out: other people, text, letters, logos, watermarks. Each hand has five fingers.
+```
+
 ### A new occasion
 
 Copy any scene prompt and change only the **Outfit** and **Scene** lines. Say where the bookmark is.
