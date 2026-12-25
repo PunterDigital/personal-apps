@@ -1658,6 +1658,18 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **Passport next to Sanctum** (AniTrack #7046): both traits are called `HasApiTokens` and clash on one `User`. Give Passport's guard its own small
   model on the `users` table and swap the real `User` in with a middleware. Passport skips the consent page for an app approved before: force
   `prompt=consent`. `laravel/mcp` allows every redirect address by default (`redirect_domains: ['*']`): list the real ones.
+- **Composer updates across all Laravel apps at once** (#7077, eight apps in one run): give each its own `COMPOSER_HOME` whose `config.json` sets
+  `platform.php` (8.4.1; Million Dollar Grid 8.2/8.3), run `composer update --no-install --no-scripts` in parallel, and read a list of every version, `require.php` and
+  licence change before installing. MVM stays on Symfony 7.4 with `--with symfony/<x>:^7.4` for each package that is on 7.4 (all its production packages must install on PHP 8.3).
+  Million Dollar Grid's server PHP is unknown: `socialiteproviders/manager` stays on 4.9.2 (4.10 needs 8.3).
+- **Filament 5.12.7 passes the query to a `TernaryFilter::queries()` callback by name only:** the parameter must be called `$query`. Another name gets an
+  empty builder, and a plain `where` on it does nothing, without an error (Hub #7077). Test the "No" side of a filter too.
+- **laravel-permission 8.6 hands a permission model back as it was passed**, without database defaults: checks on it look it up by id (Panel `Role::assertCatalogue`).
+  **Fortify 1.45** puts an unnamed `6,1` limit on "confirm password": name it in `config/fortify.php` `limiters.confirm-password` (MVM).
+- **AniTrack's `size-limits.json`:** the HTML's size changes per run, so its limit is the measured size + 1,000 (`UPDATE_SIZE_LIMITS=1`, the database file must be
+  called `e2e.sqlite`). A smaller raise lets a PR pass and `main` fail on the same code (#7077).
+- **Splitting suites on the Mac:** Pest has `--shard=n/3`; PHPUnit parts and PHPStan also need their own `LARAVEL_STORAGE_PATH` and `TMPDIR` (two apps' PHPStan share one cache file
+  otherwise). The Hub's SSR port is fixed in its build: run its `ssr` project alone and leave the SSR servers out of the other parts.
 - **`node_modules` older than the lockfile** (MVM #6768): "Cannot find package" in every spec. `npm ci` when a checkout wasn't used for a while.
 
 - **Shiori** (#6722) is AniTrack's mascot and only mark: persona, prompts, pictures and `make.mjs` (OpenRouter, key only from the environment) are in
