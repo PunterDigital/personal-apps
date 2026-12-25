@@ -61,6 +61,8 @@ Written for **Seedream 5.5**. Each one is complete: copy the whole block. The li
 
 - **Always start from the character sheet,** never from the last scene. Her face drifts when you keep editing results.
 - **Fixing one thing:** upload the picture and write "Change only the …. Keep everything else the same."
+- **A detail that won't change** (it copied the old slanted ribbon every time): ask for a picture without it first, then add it to that one.
+- **Say where things end up,** not only what's wrong: "hangs like a plumb line", "her thumb lies across her fingers". Make three or four tries at once and pick one.
 - **No repeat button:** Seedream 5.5 has no seed, so save every picture you like.
 
 ### Character sheet (already made, only for starting over)
@@ -72,7 +74,7 @@ Image 1 is a small, blurry picture of this woman, Shiori. Take her face, hair, h
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: a white knee-length summer dress with a modest high round neckline and lace trim, a light lavender-blue cardigan with long sleeves, a layered pearl choker, white low-heeled shoes. She holds her bookmark in one hand. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: a white knee-length summer dress with a modest high round neckline and lace trim, a light lavender-blue cardigan with long sleeves, a layered pearl choker, white low-heeled shoes. She holds her bookmark in one hand. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
 Expression: a wide, happy, open-mouthed smile in the close-up, a gentle closed-mouth smile in the full-body view.
 
@@ -96,7 +98,7 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: Her main outfit: a white knee-length summer dress with a modest high round neckline and lace trim, a light lavender-blue cardigan with long sleeves, a layered pearl choker. She holds an open light-grey parasol with white lace edges over one shoulder, and the ribbon bookmark is tied to its handle. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: Her main outfit: a white knee-length summer dress with a modest high round neckline and lace trim, a light lavender-blue cardigan with long sleeves, a layered pearl choker. She holds an open light-grey parasol with white lace edges over one shoulder, and the ribbon bookmark is tied to its handle. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
 Scene: A flower meadow under a blue sky with small white clouds. She tilts her head and gives a wide, happy, open-mouthed smile.
 
@@ -122,9 +124,9 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: A formal long-sleeved kimono in deep indigo with white plum blossoms and a silver obi, and a white fur stole. The ribbon bookmark hangs from her obi. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: A formal long-sleeved kimono in deep indigo with white plum blossoms and a silver obi, and a white fur stole. The ribbon bookmark is tucked into the top of her obi. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
-Scene: Shrine steps at sunrise on New Year's morning, paper lanterns, light snow on the roofs. She looks up at the first light with a hopeful smile, her breath visible.
+Scene: Shrine steps at sunrise on New Year's morning, paper lanterns, light snow on the roofs. She looks up at the first light with a hopeful smile.
 
 Drawing style: clean modern anime illustration, crisp thin line art, soft cel shading. The background is painted and slightly out of focus.
 
@@ -148,7 +150,7 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: A cream knitted jumper, a long pale-pink pleated skirt and a light indigo scarf. She holds her light-grey lace parasol, and the ribbon bookmark is tied to its handle. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: A light white cotton blouse, an open thin lavender-blue cardigan and a long pale-pink pleated skirt. She holds her light-grey lace parasol, and the ribbon bookmark is tied to its handle. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
 Scene: A riverside path under cherry trees in full bloom, petals drifting past and collecting on the parasol. She holds out one open palm to catch a petal, delighted.
 
@@ -174,7 +176,7 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: A light cotton yukata in white with an indigo morning-glory pattern and an indigo obi. The ribbon bookmark is tied around the handle of a round paper fan. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: A light cotton yukata in white with an indigo morning-glory pattern and an indigo obi. The ribbon bookmark is tied around the handle of a round paper fan. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
 Scene: A summer festival at night, rows of plain glowing paper lanterns, food stalls with plain striped awnings and no signs, fireworks in the sky. She looks back over her shoulder, laughing, her face lit by the fireworks.
 
@@ -200,9 +202,9 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: A long camel coat over a dark-indigo turtleneck, and a chunky grey scarf. The ribbon bookmark marks a page in the book on the table. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: A navy roll-neck jumper and dark trousers. Her camel coat hangs over the chair behind her. The ribbon bookmark marks a page in the book on the table. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
-Scene: A window seat in a small, warmly lit café. A long window runs across the whole picture, with red maple leaves and rain outside. An open book with blank pages lies on the table. She holds a steaming mug in both hands. She has a calm, contented smile.
+Scene: A window seat in a small, warmly lit café. A long window runs across the whole picture, with red maple leaves and rain only outside, behind the window frames. An open book with blank pages lies on the table. She holds a steaming mug in both hands. She has a calm, contented smile.
 
 Drawing style: clean modern anime illustration, crisp thin line art, soft cel shading. The background is painted and slightly out of focus.
 
@@ -226,7 +228,7 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: A friendly witch costume: a wide-brimmed dark-indigo hat with the white flower pinned to it, a knee-length black and indigo dress with long sleeves, a short cape and dark tights. The ribbon bookmark is tied around the hat. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: A friendly witch costume: a wide-brimmed dark-indigo hat without a flower (the white flower stays in her hair), a knee-length black and indigo dress with long sleeves, a short cape and dark tights. The ribbon bookmark is tied around the hat. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
 Scene: A porch at dusk with carved pumpkins, small paper bats and warm candlelight, a big violet moon. She holds up a lantern and grins, trying to look scary and failing.
 
@@ -252,9 +254,9 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: A deep-red knitted jumper dress down to the knees, with white fluffy cuffs over warm dark tights, a white scarf, and a small sprig of holly beside the white hair flower. The ribbon bookmark is tied around a wrapped present. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: A deep-red knitted jumper dress down to the knees, over warm dark tights, a pearl necklace, and a small sprig of holly beside the white hair flower. The ribbon bookmark is tied around a wrapped present. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
-Scene: A cosy living room at night. On the left, softly blurred, a fireplace with a garland and warm string lights. Behind her a tall Christmas tree with warm lights, and snow falling outside the window. She holds out the present with a bright, warm smile.
+Scene: A cosy living room at night. On the left, softly blurred, a fireplace with a garland and warm string lights. Behind her a tall Christmas tree with warm lights, and snow only outside, behind the window. She holds out the present with a bright, warm smile.
 
 Drawing style: clean modern anime illustration, crisp thin line art, soft cel shading. The background is painted and slightly out of focus.
 
@@ -278,9 +280,9 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: A soft white blouse, a dusty-rose cardigan and a long indigo skirt. The ribbon bookmark is tied in a bow around a small box of chocolates. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: A soft white blouse, a dusty-rose cardigan and a long indigo skirt. The ribbon bookmark is tied in a bow around a small box of chocolates. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
-Scene: A bright kitchen with baking bowls, a little flour in the air and heart-shaped chocolates on a tray. She offers the box with both hands and a shy, friendly smile.
+Scene: A bright kitchen with baking bowls and heart-shaped chocolates on a tray. She offers the box with both hands and a shy, friendly smile.
 
 Drawing style: clean modern anime illustration, crisp thin line art, soft cel shading. The background is painted and slightly out of focus.
 
@@ -304,9 +306,9 @@ Image 1 is the character sheet of this woman, Shiori. Take her face, hair, hair 
 
 Shiori is a cheerful adult woman, 22 years old, with adult proportions. Silver-white hair just past her shoulders, soft choppy bangs, two longer locks framing her face, and one thin curved strand standing up from the crown. Large grey-blue eyes, warm light skin, a light blush. A white fabric flower with a short pleated white ribbon is pinned in her hair on the right side of the picture. Small pearl drop earrings.
 
-Outfit: Her main outfit: a white knee-length summer dress with a modest high round neckline and lace trim, a light lavender-blue cardigan with long sleeves, a layered pearl choker. The ribbon bookmark lies across the map. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end.
+Outfit: Her main outfit: a white knee-length summer dress with a modest high round neckline and lace trim, a light lavender-blue cardigan with long sleeves, a layered pearl choker. The ribbon bookmark lies across the map. Her bookmark is one flat, narrow satin ribbon in bright periwinkle indigo, more blue than purple and clearly lighter than navy, with one small pearl on the end. It is short, soft and thin, and it hangs straight down close to her.
 
-Scene: A quiet crossroads at night, deep navy sky with stars, a blank wooden signpost. She holds a large paper map and looks at it, puzzled and amused. The map is only simple coloured shapes and winding lines, with no writing.
+Scene: A quiet crossroads at night, deep navy sky with stars, a blank wooden signpost. A glowing street lamp behind her lights her. She holds a large paper map, one single sheet, by both edges, thumbs on top and fingers underneath, puzzled and amused. The map is only simple coloured shapes and winding lines, with no writing.
 
 Drawing style: clean modern anime illustration, crisp thin line art, soft cel shading. The background is painted and slightly out of focus.
 
@@ -363,7 +365,11 @@ Copy any scene prompt and change only the **Outfit** and **Scene** lines. Say wh
 
 - [ ] Same hair, eyes and flower as the character sheet, with the flower on the same side
 - [ ] The bookmark is there, and it's indigo
-- [ ] Hands are right, and there are no stray letters
+- [ ] Zoom in on every hand: four fingers and a thumb, no extra fingertip, and a real grip on what she holds
+- [ ] The ribbon is short and soft and hangs straight down
+- [ ] Her clothes fit the place: no coat or scarf indoors
+- [ ] Snow, rain and leaves stay outside the window, and things are one piece (a map, a parasol handle)
+- [ ] There are no stray letters
 - [ ] She looks like an adult
 - [ ] The left half is calm enough for a headline
 
