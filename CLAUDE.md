@@ -1653,6 +1653,13 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **AniTrack's PHPUnit runs on SQLite only.** For new grouped or raw SQL, run that test on a throwaway `mysql:8` container (published on 127.0.0.1) with
   a copy of `phpunit.xml` that says `mysql` (#7037). The live page data lists only the feature flags that are on, so a new flag that is missing there is just off.
 
+- **A scary upload advisory isn't a hotfix by itself** (#7077, CVE-2026-149603, "crafted uploads point at any server file"): the `file`, `image`,
+  `File::types()` rules and `isValid()` all call `is_uploaded_file()`, which refuses it. Check every `->file(` for one of them before calling it critical.
+- **Passport next to Sanctum** (AniTrack #7046): both traits are called `HasApiTokens` and clash on one `User`. Give Passport's guard its own small
+  model on the `users` table and swap the real `User` in with a middleware. Passport skips the consent page for an app approved before: force
+  `prompt=consent`. `laravel/mcp` allows every redirect address by default (`redirect_domains: ['*']`): list the real ones.
+- **`node_modules` older than the lockfile** (MVM #6768): "Cannot find package" in every spec. `npm ci` when a checkout wasn't used for a while.
+
 - **Shiori** (#6722) is AniTrack's mascot and only mark: persona, prompts, pictures and `make.mjs` (OpenRouter, key only from the environment) are in
   `ops/anitrack-mascot/`. New pictures always start from her character sheet.
 - **CI's font is wider than the Mac's by itself:** a header that fits at 360 px here overflowed there. Widen letters (`letter-spacing: 0.06em`) only in
