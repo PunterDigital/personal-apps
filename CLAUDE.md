@@ -1648,6 +1648,8 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **AniTrack's whole E2E suite takes ~1.5 min on the Mac in four parts** (#6933): `--shard=n/4`, started 4 s apart, each with its own `TMPDIR`,
   `E2E_DB`, `E2E_PORT` (20 apart) and `E2E_SSR_NODE_PORT`. Run all of it before pushing: #7037 ran only the related specs, and an older one failed in CI.
   Run `npm ci` first when `package-lock.json` changed since the last install (a missing `axe-core` stopped every spec).
+  Parts hide specs that share an account: a new spec passed in parts and failed in CI's single run, because `browse.spec` had made a playlist for the
+  same user (#7057). Grep `tests/e2e` for the account a new spec uses, and look for your own rows, never for "none left".
 - **AniTrack's PHPUnit runs on SQLite only.** For new grouped or raw SQL, run that test on a throwaway `mysql:8` container (published on 127.0.0.1) with
   a copy of `phpunit.xml` that says `mysql` (#7037). The live page data lists only the feature flags that are on, so a new flag that is missing there is just off.
 
