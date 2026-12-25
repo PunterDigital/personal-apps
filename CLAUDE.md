@@ -1653,6 +1653,11 @@ Shay can ask an interactive session to clear the whole Ready column with a team 
 - **AniTrack's PHPUnit runs on SQLite only.** For new grouped or raw SQL, run that test on a throwaway `mysql:8` container (published on 127.0.0.1) with
   a copy of `phpunit.xml` that says `mysql` (#7037). The live page data lists only the feature flags that are on, so a new flag that is missing there is just off.
 
+- **Shiori** (#6722) is AniTrack's mascot and only mark: persona, prompts, pictures and `make.mjs` (OpenRouter, key only from the environment) are in
+  `ops/anitrack-mascot/`. New pictures always start from her character sheet.
+- **CI's font is wider than the Mac's by itself:** a header that fits at 360 px here overflowed there. Widen letters (`letter-spacing: 0.06em`) only in
+  local runs; on CI that counts twice (#6722).
+
 **Dec 9 train (late, 8 agents, ~1.5 h)**
 - **Arkeep fork: Actions stopped making runs** (no `pull_request`, `push` or Monday `schedule`
   run since Dec 1) while the API said enabled, workflows `active`, githubstatus operational, and
