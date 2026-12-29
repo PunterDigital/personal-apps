@@ -1,0 +1,136 @@
+{
+  "projects": [
+    {
+      "name": "Nexus SSH",
+      "slug": "nexus-ssh",
+      "repo": "PunterDigital/nexus-ssh",
+      "description": "A modern SSH terminal client with an encrypted vault you own: tabbed terminal, SFTP browser, key manager and file-based sync.",
+      "platforms": [
+        "windows",
+        "macos"
+      ],
+      "assets": {
+        "windows": "Setup.*\\.exe$",
+        "macos": "\\.dmg$"
+      }
+    },
+    {
+      "name": "My Million Dollar Grid",
+      "slug": "million-dollar-challenge",
+      "repo": "ShayPunter/million-dollar-challenge",
+      "description": "Track your journey to $1,000,000: every $1,000 you earn fills one square of a 1,000-square grid you can share.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://mymilliondollargrid.com/",
+      "hosting": "forge"
+    },
+    {
+      "name": "World Explorer",
+      "slug": "world-explorer",
+      "repo": "PunterDigital/world-explorer",
+      "description": "An Android app that fogs the world map and burns it away as you walk, cycle or drive, tracking how much of the planet you've explored.",
+      "platforms": [
+        "android"
+      ],
+      "assets": {
+        "android": "\\.apk$"
+      }
+    },
+    {
+      "name": "ProjectTrucks",
+      "slug": "project-trucks",
+      "repo": "PunterDigital/project-trucks",
+      "description": "A local Euro Truck Simulator 2 delivery tracker for Windows: log every job and kilometre to a private SQLite database on your own machine.",
+      "platforms": [
+        "windows"
+      ],
+      "assets": {
+        "windows": "_x64-setup.exe$"
+      }
+    },
+    {
+      "name": "ProjectTrucks Hub",
+      "slug": "project-trucks-hub",
+      "repo": "PunterDigital/project-trucks-hub",
+      "description": "The online side of ProjectTrucks: linked apps sync your ETS2 jobs here. Driver profiles, a live feed, virtual trucking companies and leaderboards.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://project-trucks.shaypunter.co.uk/",
+      "hosting": "forge"
+    },
+    {
+      "name": "Obsidian Resource Pack Hosting",
+      "slug": "obsidian-resourcepack-hosting",
+      "description": "Free Minecraft resource pack hosting by Obsidian Servers: upload a pack, get a direct download link and SHA1 hash for server.properties. No account needed.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://mcpacks.dev/",
+      "hosting": "forge",
+      "private": true
+    },
+    {
+      "name": "GroundStation",
+      "slug": "groundstation",
+      "description": "Basecamp-style project management: message boards, to-dos, schedules, docs, chat, card tables, hill charts, check-ins and scorecards, with an MCP server so AI assistants can work alongside your team.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://app.groundstationhq.com/",
+      "private": true
+    },
+    {
+      "name": "Clerq",
+      "slug": "clerq",
+      "repo": "PunterDigital/clerq",
+      "description": "An open-source, self-hostable business OS for developer-freelancers and small dev studios: clients, projects, time tracking, expenses and invoicing in one connected flow.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://app.useclerq.net/"
+    },
+    {
+      "name": "AniTrack",
+      "slug": "anitrack",
+      "repo": "PunterDigital/anime-list",
+      "description": "Track the anime you watch, plan what's next and discover something new: a full AniList-synced catalogue, seasonal charts, airing schedule, MAL import and a public API.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://anitrack.app/",
+      "extras": [
+        {
+          "platform": "chrome",
+          "label": "Chrome extension",
+          "tag": "extension-v",
+          "asset": "^anitrack-extension-[0-9.]+\\.zip$"
+        }
+      ],
+      "hosting": "forge"
+    },
+    {
+      "name": "Minecraft VPS Manager",
+      "slug": "minecraft-vps-manager",
+      "repo": "ShayPunter/minecraft-vps-manager",
+      "description": "Boot a Minecraft server on a cloud VPS on demand for friends; a watchdog stops it and deletes the VPS after 15 idle minutes so it only costs money while people play.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://minecraft.shaypunter.co.uk/",
+      "hosting": "forge"
+    },
+    {
+      "name": "Stint",
+      "slug": "stint",
+      "repo": "PunterDigital/stint",
+      "description": "A voice-first time tracker: say or type a task and the timer starts. The history shows how long things really take you, so the next time box is realistic.",
+      "platforms": [
+        "web"
+      ],
+      "webUrl": "https://stint.shaypunter.co.uk/",
+      "hosting": "forge"
+    }
+  ]
+}
