@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Builds the downloads page (_site/) from projects.json and each project's latest GitHub Release.
-// Usage: GITHUB_TOKEN=$(gh auth token) node scripts/build-site.mjs [path/to/projects.json]
+// Usage: GITHUB_TOKEN=$(gh auth token) node scripts/build-site.mjs [path/to/projects.json] [output folder]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = join(root, '_site');
+const outDir = process.argv[3] ?? join(root, '_site');
+const api = process.env.GITHUB_API_URL || 'https://api.github.com';
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
 const DEFAULT_ASSETS = {
@@ -19,10 +20,16 @@ const PLATFORM_LABELS = { web: 'Web', windows: 'Windows', macos: 'macOS', androi
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// The SHA-256 GitHub worked out for a release file, for the list under the buttons.
+const checksum = (asset) => {
+  const sha256 = /^sha256:([0-9a-f]{64})$/.exec(asset.digest ?? '')?.[1];
+  return sha256 ? { file: asset.name, sha256 } : null;
+};
+
 async function releases(repo, which) {
   const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'personal-apps-site' };
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(`https://api.github.com/repos/${repo}/releases${which}`, { headers });
+  const res = await fetch(`${api}/repos/${repo}/releases${which}`, { headers });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`GitHub API ${res.status} for ${repo}: ${await res.text()}`);
   return res.json();
@@ -63,6 +70,7 @@ async function loadExtras(project) {
       href: asset.browser_download_url,
       meta: `${release.tag_name.slice(extra.tag.length)} · ${formatSize(asset.size)}`,
       notes: release.html_url,
+      checksum: checksum(asset),
     }];
   });
 }
@@ -91,7 +99,7 @@ function listedDownloads(project, release) {
       continue;
     }
     const asset = release.assets.find((a) => new RegExp(d.asset, 'i').test(a.name));
-    if (asset) links.push({ platform: d.platform, label: d.label, href: asset.browser_download_url, meta: formatSize(asset.size) });
+    if (asset) links.push({ platform: d.platform, label: d.label, href: asset.browser_download_url, meta: formatSize(asset.size), checksum: checksum(asset) });
   }
   return links;
 }
@@ -114,10 +122,21 @@ function downloadsFor(project, release, earlier) {
         label: `${PLATFORM_LABELS[platform]}${arch ? ` (${arch})` : ''}`,
         href: asset.browser_download_url,
         meta: `${older ? `${older.tag_name} · ` : ''}${formatSize(asset.size)}`,
+        checksum: checksum(asset),
       });
     }
   }
   return links;
+}
+
+function renderChecksums(links) {
+  const sums = links.map((l) => l.checksum).filter(Boolean);
+  if (!sums.length) return '';
+  return `
+      <details class="sums">
+        <summary>SHA-256 ${sums.length === 1 ? 'checksum' : 'checksums'}</summary>
+        ${sums.map((s) => `<p>${esc(s.file)}<br><code>${s.sha256}</code></p>`).join('')}
+      </details>`;
 }
 
 // Forge-hosted web apps deploy every merge to main, so they have no version to show.
@@ -147,7 +166,7 @@ function renderProject(project, release, extras, earlier) {
         <p class="meta">${version}</p>
       </header>
       <p class="desc">${esc(project.description)}</p>
-      <div class="downloads">${buttons}</div>
+      <div class="downloads">${buttons}</div>${renderChecksums(links)}
       <p class="links">
         ${project.private ? '' : `<a href="https://github.com/${esc(project.repo)}">Source</a>`}
         ${release && !project.private ? `· <a href="${esc(release.html_url)}">Release notes</a>` : ''}

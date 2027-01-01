@@ -12,6 +12,8 @@ Build it locally:
 GITHUB_TOKEN=$(gh auth token) node scripts/build-site.mjs
 ```
 
+Run the tests: `node --test`
+
 ## Licence
 
 MIT
