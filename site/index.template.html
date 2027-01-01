@@ -22,9 +22,10 @@
     </section>
 
     <details class="help">
-      <summary>Installing unsigned builds</summary>
-      <p>The builds aren't signed with a paid certificate, so your system warns about them. Only follow these
-        steps for a file you got from the links on this page, and check the file first.</p>
+      <summary>If your system warns about a download</summary>
+      <p>ProjectTrucks for Windows is signed by PunterDigital Limited since v0.15.0. The other builds aren't signed
+        with a paid certificate, so your system warns about them. Only follow these steps for a file you got from
+        the links on this page, and check the file first.</p>
       <p><strong>Check the file:</strong> work out its SHA-256 value and compare it with the one under the app's
         buttons (capital letters make no difference). If they differ, don't open the file: delete it and download it again.</p>
       <ul>
@@ -34,7 +35,8 @@
           GitHub made an app's installer: <code>gh attestation verify &lt;file&gt; --owner PunterDigital</code></li>
       </ul>
       <p><strong>Windows:</strong> if SmartScreen says "Windows protected your PC", click
-        <em>More info</em> → <em>Run anyway</em>.</p>
+        <em>More info</em> → <em>Run anyway</em>. This can also happen with a new version of ProjectTrucks. There,
+        check first that the publisher is PunterDigital Limited.</p>
       <p><strong>macOS:</strong> open the <code>.dmg</code>, drag the app to Applications, then
         right-click the app → <em>Open</em> → <em>Open</em>. If macOS says the app is damaged, the
         file can be incomplete or changed: delete it, download it again and compare the SHA-256 value. Only if it
